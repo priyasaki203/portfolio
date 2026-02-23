@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyasaki Portfolio</title>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Typed JS -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+<!-- Particles -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background:#070d1a;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+header{
+  position:fixed;
+  width:100%;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#070d1a;
+  z-index:1000;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:600;
+  color:#39c5ff;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:#9aa4b2;
+  font-size:14px;
+  transition:.3s;
+}
+
+nav ul li a:hover{ color:#39c5ff; }
+
+/* ================= HERO ================= */
+
+#home{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 8%;
+  position:relative;
+}
+
+.hero-left{
+  max-width:550px;
+  z-index:2;
+}
+
+.hero-left h1{
+  font-size:55px;
+}
+
+.gradient-text{
+  background:linear-gradient(90deg,#39c5ff,#4e8cff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.typing{
+  font-size:22px;
+  margin-top:10px;
+  color:#cbd5e1;
+}
+
+.btn{
+  margin-top:25px;
+  padding:12px 25px;
+  background:#39c5ff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn:hover{ background:#1fa6e5; }
+
+.hero-right img{
+  width:330px;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(57,197,255,.4);
+  z-index:2;
+  position:relative;
+}
+
+/* ================= PARTICLES ================= */
+
+#particles-js{
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  z-index:1;
+}
+
+/* ================= COMMON SECTION ================= */
+
+.section{
+  padding:120px 8%;
+  text-align:center;
+}
+
+.section-title{
+  font-size:36px;
+  margin-bottom:60px;
+  color:#39c5ff;
+  position:relative;
+}
+
+.section-title::after{
+  content:"";
+  width:80px;
+  height:3px;
+  background:#39c5ff;
+  display:block;
+  margin:15px auto 0;
+  border-radius:5px;
+}
+
+/* ================= ABOUT ================= */
+
+.about-container{
+  display:flex;
+  gap:60px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  text-align:left;
+}
+
+.about-image img{
+  width:320px;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(57,197,255,.4);
+}
+
+.about-content{
+  max-width:600px;
+}
+
+.about-content p{
+  color:#cbd5e1;
+  line-height:1.8;
+  margin-bottom:20px;
+  font-size:16px;
+}
+
+.about-info{
+  margin-bottom:20px;
+}
+
+.about-info div{
+  margin-bottom:10px;
+  font-size:15px;
+  color:#cbd5e1;
+}
+
+.about-info i{
+  color:#39c5ff;
+  margin-right:8px;
+}
+
+.resume-btn{
+  display:inline-block;
+  padding:12px 25px;
+  background:#39c5ff;
+  color:#000;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+
+.resume-btn:hover{
+  background:#1fa6e5;
+}
+
+/* ================= SKILLS ================= */
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+}
+
+.skill-card{
+  background:rgba(255,255,255,.04);
+  padding:35px;
+  border-radius:15px;
+  transition:.3s;
+}
+
+.skill-card i{
+  font-size:35px;
+  color:#39c5ff;
+  margin-bottom:15px;
+}
+
+.skill-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px rgba(57,197,255,.3);
+}
+
+/* ================= PROJECTS ================= */
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+.project-card{
+  background:rgba(255,255,255,.04);
+  padding:20px;
+  border-radius:15px;
+  text-align:left;
+  transition:.3s;
+}
+
+.project-card img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+.project-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px rgba(57,197,255,.3);
+}
+
+/* ================= CONTACT ================= */
+
+.contact-form{
+  max-width:600px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:15px;
+  border-radius:10px;
+  border:none;
+  background:rgba(255,255,255,.05);
+  color:white;
+}
+
+.contact-form button{
+  padding:15px;
+  border:none;
+  border-radius:10px;
+  background:#39c5ff;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.contact-form button:hover{ background:#1fa6e5; }
+
+/* ================= SCROLL TOP ================= */
+
+#scrollTopBtn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  padding:12px;
+  border:none;
+  border-radius:50%;
+  background:#39c5ff;
+  cursor:pointer;
+  display:none;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+  #home{
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+  }
+
+  .hero-right{
+    margin-top:40px;
+  }
+
+  .about-container{
+    text-align:center;
+  }
+}
+#projects {
+  width: 100%;
+  display: block;
+}
+#contact {
+  width: 100%;
+  clear: both;
+}
+.section {
+  padding:120px 8%;
+  text-align:center;
+  width:100%;
+  display:block;
+}
+.cert-card{
+  background:rgba(255,255,255,.04);
+  padding:20px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+  max-width:600px;
+  margin:20px auto;
+}
+
+.cert-card:hover{
+  box-shadow:0 0 20px rgba(57,197,255,.3);
+}
+
+.cert-content{
+  display:none;
+  max-width:600px;
+  margin:10px auto;
+}
+
+.cert-content img{
+  width:100%;
+  border-radius:12px;
+}
+.hero-left {
+  position: relative;
+  z-index: 2;
+}
+#particles-js {
+  pointer-events: none;
+}
+.hero-right img,
+.about-image img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;   /* change to 50% if you want circle */
+  box-shadow: 0 0 30px rgba(57,197,255,.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="logo">Priyasaki</div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home">
+<div id="particles-js"></div>
+
+<div class="hero-left">
+  <h1>I'm <span class="gradient-text">Priyasaki R</span></h1>
+  <div class="typing"></div>
+  <button class="btn" onclick="location.href='#about'">About Me</button>
+</div>
+<p style="margin-top:20px; font-size:15px; color:#cbd5e1;">
+  To know more click this link:
+  <br>
+  <a href="https://linktr.ee/r.priyasaki19"
+     target="_blank"
+     style="color:#39c5ff; text-decoration:none;">
+     https://linktr.ee/r.priyasaki19
+  </a>
+</p>
+<div class="hero-right">
+  <img src="photo.jpeg">
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+<h2 class="section-title">About Me</h2>
+
+<div class="about-container">
+
+<div class="about-image">
+<img src="photo.jpeg">
+</div>
+
+<div class="about-content">
+<p>
+I am an Information Technology undergraduate (Class of 2027).
+Passionate about Backend Development using Python & Django.
+I love building secure and scalable web applications.
+</p>
+
+<div class="about-info">
+<div><i class="fa-solid fa-envelope"></i> priyasaki@example.com</div>
+<div><i class="fa-solid fa-location-dot"></i> India</div>
+</div>
+
+
+<a href="PRIYASAKI-RESUME.pdf" download class="resume-btn">
+<i class="fa-solid fa-download"></i> Download Resume
+</a>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+<h2 class="section-title">Skills</h2>
+
+<div class="skills-grid">
+
+  <div class="skill-card">
+    <i class="fa-brands fa-html5"></i>
+    <p>HTML</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fa-brands fa-css3-alt"></i>
+    <p>CSS</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fa-brands fa-js"></i>
+    <p>JavaScript</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fa-brands fa-python"></i>
+    <p>Python</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fa-solid fa-code"></i>
+    <p>Django (Beginner)</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fa-brands fa-node-js"></i>
+    <p>NodeJS (Beginner)</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fa-solid fa-database"></i>
+    <p>MySQL</p>
+  </div>
+
+  <div class="skill-card">
+    <i class="fa-solid fa-laptop-code"></i>
+    <p>C Programming</p>
+  </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <h2 class="section-title">Projects</h2>
+
+  <div class="project-grid">
+    
+    <div class="project-card">
+
+  <!-- Image -->
+  <a href="https://priyasaki203.github.io/phishing-website-/" 
+     target="_blank"
+     style="text-decoration:none; color:inherit;">
+
+     <img src="phishing-preview.png" 
+          alt="Phishing Detection System"
+          class="project-image">
+  </a>
+
+  <!-- Title -->
+  <h3>Phishing Detection System</h3>
+
+  <!-- Description -->
+  <p>
+    • Developed a web-based phishing detection system to identify malicious websites using URL analysis.
+  </p>
+
+  <!-- Tech -->
+  <p><strong>Tech:</strong> HTML, CSS, JavaScript, Node.js</p>
+
+  <!-- Buttons -->
+  <a href="https://priyasaki203.github.io/phishing-website-/" 
+     target="_blank"
+     class="resume-btn"
+     style="margin-right:10px;">
+     Live Demo
+  </a>
+
+  <a href="https://github.com/priyasaki203/phishing-website-" 
+     target="_blank"
+     class="resume-btn">
+     GitHub
+  </a>
+
+</div>
+
+    <!-- E-Waste Locator -->
+    <div class="project-card">
+      <a href="https://priyasaki203.github.io/e_cycle-hub/" 
+         target="_blank"
+         style="text-decoration:none; color:inherit;">
+
+         <img src="ewaste-preview.png" 
+              alt="E-Waste Locator System"
+              class="project-image">
+      </a>
+
+      <h3>E-Waste Locator System</h3>
+      <p>
+        • Built a Django-based web application to help users find nearby e-waste collection centers.
+      </p>
+      <p><strong>Tech:</strong> Python, Django, MySQL</p>
+
+      <a href="https://priyasaki203.github.io/e_cycle-hub/" 
+         target="_blank"
+         class="resume-btn"
+         style="margin-right:10px;">
+         Live Demo
+      </a>
+
+      <a href="https://github.com/priyasaki203/e_cycle-hub"
+         target="_blank"
+         class="resume-btn">
+         GitHub
+      </a>
+    </div>
+
+  </div> <!-- CLOSE project-grid -->
+</section> <!-- CLOSE projects -->
+<!-- CERTIFICATES -->
+<section id="certificates" class="section">
+  <h2 class="section-title">Certificates</h2>
+
+  <!-- Python Certificate -->
+  <div class="cert-card" onclick="toggleCert('cert1')">
+    <h3>Python Programming Certificate</h3>
+  </div>
+  <div id="cert1" class="cert-content">
+    <img src="python.jpg" alt="Python Certificate">
+  </div>
+
+  <!-- Frontend Basics Certificate -->
+  <div class="cert-card" onclick="toggleCert('cert2')">
+    <h3>Frontend Basics Certificate</h3>
+  </div>
+  <div id="cert2" class="cert-content">
+    <img src="frontend basics.png" alt="Frontend Certificate">
+  </div>
+
+  <!-- Full Stack Basics Certificate -->
+  <div class="cert-card" onclick="toggleCert('cert3')">
+    <h3>Full-Stack Development Basics Certificate</h3>
+  </div>
+  <div id="cert3" class="cert-content">
+    <img src="full stack.png" alt="Full-Stack development basics Certificate">
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+<h2 class="section-title">Contact</h2>
+
+<form class="contact-form">
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<textarea placeholder="Message" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<button id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- JS -->
+<script>
+
+new Typed(".typing",{
+  strings:["Python Developer","Django Backend Developer","Full Stack Developer"],
+  typeSpeed:60,
+  backSpeed:40,
+  loop:true
+});
+
+particlesJS("particles-js", {
+  particles:{
+    number:{value:60},
+    size:{value:3},
+    color:{value:"#39c5ff"},
+    line_linked:{enable:true,color:"#1fa6e5",opacity:0.2},
+    move:{speed:2}
+  }
+});
+
+const scrollBtn=document.getElementById("scrollTopBtn");
+
+window.onscroll=function(){
+  scrollBtn.style.display=document.documentElement.scrollTop>300?"block":"none";
+};
+
+scrollBtn.onclick=function(){
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+function toggleCert(id) {
+  const cert = document.getElementById(id);
+
+  if (cert.style.display === "block") {
+    cert.style.display = "none";
+  } else {
+    cert.style.display = "block";
+  }
+}
+</script>
+
+</body>
+</html>
